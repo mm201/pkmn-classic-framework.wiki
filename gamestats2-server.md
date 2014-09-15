@@ -30,7 +30,7 @@ The first 4 bytes of the `requestPayload` (`encodedChecksum`) represent a checks
 
 The RNG is iterated as follows:
 
-    rand[0] = seed
+    rand[-1] = seed
     rand[n] = (rand[n-1] * X + Y) & ~Z
 
 X, Y, and Z are secret constants, `~` is the bitwise inversion operator.
