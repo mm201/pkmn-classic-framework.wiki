@@ -22,16 +22,20 @@ The client always uses GET, never sends data in the HTTP body, and doesn't check
 
 ## Request encryption
 The first 4 bytes of the `requestPayload` (`encodedChecksum`) represent a checksum used to seed the RNG used for encryption. The seed is calculated as follows:
+
     checksum = endianFlip(encodedChecksum) ^ checksumSecret
     seed = checksum | (checksum << 16)
+
 `endianFlip` reverses byte order to little endian, `^` is a bitwise XOR operator, `|` is a bitwise OR operator, and `<<` is a left bit shift, ie. towards more significant places.
 
 The RNG is iterated as follows:
     rand[0] = seed
     rand[n] = (rand[n-1] * X + Y) & ~Z
+
 X, Y, and Z are secret constants, `~` is the bitwise inversion operator.
 
 The requestPayload past the first 4 bytes is encoded/decoded as follows:
+
     requestClear[n + 4] = rand[n] + requestPayload[n + 4]
 
 # Diamond/Pearl server
