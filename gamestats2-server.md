@@ -137,4 +137,4 @@ Y|0
 Z|0
 checksumSecret|0x2db842b2
 
-This server functions similarly to the D/P server, only for Generation 5. It has the request length field and response hash, just like the Platinum server.
+This server functions similarly to the D/P server, only for Generation 5. It has the request length field and response hash, just like the Platinum server. Note that requests to this server are unencrypted, shown here by the zero RNG constants.
