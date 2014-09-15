@@ -29,6 +29,7 @@ The first 4 bytes of the `requestPayload` (`encodedChecksum`) represent a checks
 `endianFlip` reverses byte order to little endian, `^` is a bitwise XOR operator, `|` is a bitwise OR operator, and `<<` is a left bit shift, ie. towards more significant places.
 
 The RNG is iterated as follows:
+
     rand[0] = seed
     rand[n] = (rand[n-1] * X + Y) & ~Z
 
