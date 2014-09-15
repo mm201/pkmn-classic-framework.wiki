@@ -39,7 +39,7 @@ The requestPayload past the first 4 bytes is encoded/decoded as follows:
 
     requestClear[n + 4] = rand[n] + requestPayload[n + 4]
 
-# Diamond/Pearl server
+# Diamond & Pearl server
 
 Constant|Value
 ----|----
@@ -80,3 +80,61 @@ Start|End|Type|Value
 0x00|0x07|?|All 0x00
 
 This request is made by **Platinum, HeartGold, and SoulSilver only** before doing either any GTS or battle tower requests. It seems to be for keeping track of basic trainer profile details on the server. The significance of the 8 byte response is unknown.
+
+### /pokemondpds/worldexchange/info.asp
+
+### /pokemondpds/worldexchange/result.asp
+
+### /pokemondpds/worldexchange/get.asp
+
+### /pokemondpds/worldexchange/delete.asp
+
+### /pokemondpds/worldexchange/return.asp
+
+### /pokemondpds/worldexchange/post.asp
+
+### /pokemondpds/worldexchange/post_finish.asp
+
+### /pokemondpds/worldexchange/search.asp
+
+### /pokemondpds/worldexchange/exchange.asp
+
+### /pokemondpds/worldexchange/exchange_finish.asp
+
+### /pokemondpds/battletower/info.asp
+
+### /pokemondpds/battletower/roomnum.asp
+
+### /pokemondpds/battletower/download.asp
+
+### /pokemondpds/battletower/upload.asp
+
+## Conversations
+
+### GTS
+
+### Battle Tower
+
+# Platinum server
+
+Constant|Value
+----|----
+salt|uLMOGEiiJogofchScpXb
+X|0x244fd
+Y|0x6015
+Z|0x10000000
+checksumSecret|0x5b440e7e
+
+This server is used in Wi-fi Plaza in Pokémon Platinum, HeartGold, and SoulSilver. The request format differs from the D/P server in that there's an added field for length. The response also has a hash at the end.
+
+# Black & White server
+
+Constant|Value
+----|----
+salt|HZEdGCzcGGLvguqUEKQN
+X|0
+Y|0
+Z|0
+checksumSecret|0x2db842b2
+
+This server functions similarly to the D/P server, only for Generation 5. It has the request length field and response hash, just like the Platinum server.
