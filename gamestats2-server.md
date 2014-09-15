@@ -51,11 +51,11 @@ checksumSecret|0x4a3b2c1d
 
 This is the only server contacted by Diamond and Pearl. It provides GTS and Wi-fi Battle Tower to all the Generation IV games. The request format is:
 
-Start|End|Value
-----|----|----
-0x00|0x03|Checksum
-0x04|0x07|pid
-0x08||Request data (see below)
+Start|End|Type|Value
+----|----|----|----
+0x00|0x03|int32|Checksum
+0x04|0x07|int32|pid
+0x08|||Request data (see below)
 
 The response is raw binary data.
 
@@ -63,20 +63,20 @@ The response is raw binary data.
 ### /pokemondpds/common/setProfile.asp
 Request format: 100 bytes
 
-Start|End|Value
-----|----|----
-0x00|0x00|[[Version|Versions]]
-0x01|0x01|[[Language|Languages]]
-0x02|0x02|[[Country|Countries and Regions]]
-0x03|0x03|[[Region|Countries and Regions]]
-0x04|0x07|Trainer ID
-0x08|0x17|Trainer Name
+Start|End|Type|Value
+----|----|----|----
+0x00|0x00|byte|[[Version|Versions]]
+0x01|0x01|byte|[[Language|Languages]]
+0x02|0x02|byte|[[Country|Countries and Regions]]
+0x03|0x03|byte|[[Region|Countries and Regions]]
+0x04|0x07|int32|Trainer ID
+0x08|0x17|[[Gen4 String|Generation 4 string encoding]]|Trainer Name
 0x18|0x63|Unknown
 
 Response format: 8 bytes
 
-Start|End|Value
-----|----|----
-0x00|0x07|All 0x00
+Start|End|Type|Value
+----|----|----|----
+0x00|0x07||All 0x00
 
 This request is made by **Platinum, HeartGold, and SoulSilver only** before doing either any GTS or battle tower requests. It seems to be for keeping track of basic trainer profile details on the server. The significance of the 8 byte response is unknown.
