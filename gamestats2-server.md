@@ -13,7 +13,7 @@ Little endian byte ordering is assumed unless stated otherwise. Communications a
 
 * `pid` is the **first** GameSpy profile ID your cartridge has been assigned. (It only changes if you restart your game.)
 * `token` is a random string of 32 characters from the ranges, a-z, A-Z, and 0-9.
-* `hash` is a hash of the above token computed using SHA1(`salt` + `token`)
+* `hash` is a hash of the above token computed using SHA1(`salt` + `token`), encoded in lowercase hex.
 * `salt` is a constant string specific to the service you're accessing.
 * `requestPayload` is the binary request data, encoded using the urlsafe_base64 algorithm. This is the same as standard base64 except instead of `+` and `\`, you use `-` and `_`, respectively. It may be encrypted. (see below)
 * `responsePayload` is the binary response data, raw.
