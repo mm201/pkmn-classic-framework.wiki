@@ -132,9 +132,11 @@ This server is used in Wi-fi Plaza in Pokémon Platinum, HeartGold, and SoulSilv
 Constant|Value
 ----|----
 salt|HZEdGCzcGGLvguqUEKQN
-X|0
-Y|0
-Z|0
+X|0x1d935*
+Y|0x2dd5*
+Z|0x08*
 checksumSecret|0x2db842b2
+
+* Even though there are RNG constants provided in the ROM, requests are unencrypted.
 
 This server functions similarly to the D/P server, only for Generation 5. It has the request length field and response hash, just like the Platinum server. Note that requests to this server are unencrypted, shown here by the zero RNG constants.
