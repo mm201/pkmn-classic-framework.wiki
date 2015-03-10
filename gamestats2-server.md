@@ -64,6 +64,7 @@ The response is raw binary data.
 Request format: 0 bytes
 
 Response format: 2 bytes
+
 Start|End|Type|Value
 ----|----|----|----
 0x00|0x01|int16|Unknown, always 1
@@ -95,16 +96,19 @@ This request is made just after info.asp by **Platinum, HeartGold, and SoulSilve
 Request format: 0 bytes
 
 Response format - no Pokémon in the system: 2 bytes
+
 Start|End|Type|Value
 ----|----|----|----
 0x00|0x01|int16|5
 
 Response format - existing Pokémon in the system, untraded: 2 bytes
+
 Start|End|Type|Value
 ----|----|----|----
 0x00|0x01|int16|4
 
 Response format - traded Pokémon arriving: 292 bytes
+
 Start|End|Type|Value
 ----|----|----|----
 0x00|0x0123|GTS record|Contains arriving Pokémon data
