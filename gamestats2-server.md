@@ -18,7 +18,7 @@ Little endian byte ordering is assumed unless stated otherwise. Communications a
 * `requestPayload` is the binary request data, encoded using the urlsafe_base64 algorithm. This is the same as standard base64 except instead of `+` and `\`, you use `-` and `_`, respectively. It may be encrypted. (see below)
 * `responsePayload` is the binary response data, raw.
 
-The client always uses GET, never sends data in the HTTP body, and doesn't check the server's HTTP response headers other than content-length. Depending on the version of the protocol, `requestPayload` and `responsePayload may have special formatting requirements.
+The client always uses GET, never sends data in the HTTP body, and doesn't check the server's HTTP response headers other than content-length. Depending on the version of the protocol, `requestPayload` and `responsePayload` may have special formatting requirements.
 
 ## Request encryption
 The first 4 bytes of the `requestPayload` (`encodedChecksum`) represent a checksum used to seed the RNG used for encryption. The seed is calculated as follows:
@@ -60,6 +60,16 @@ Start|End|Type|Value
 The response is raw binary data.
 
 ## Requests
+### /pokemondpds/worldexchange/info.asp
+Request format: 0 bytes
+
+Response format: 2 bytes
+Start|End|Type|Value
+----|----|----|----
+0x00|0x01|int16|Unknown, always 1
+
+This is the first request made to the GTS. Its purpose is presumably to check that the service is up before doing any actual requests.
+
 ### /pokemondpds/common/setProfile.asp
 Request format: 100 bytes
 
@@ -79,11 +89,27 @@ Start|End|Type|Value
 ----|----|----|----
 0x00|0x07|?|All 0x00
 
-This request is made by **Platinum, HeartGold, and SoulSilver only** before doing either any GTS or battle tower requests. It seems to be for keeping track of basic trainer profile details on the server. The significance of the 8 byte response is unknown.
-
-### /pokemondpds/worldexchange/info.asp
+This request is made just after info.asp by **Platinum, HeartGold, and SoulSilver only** before doing any other GTS or battle tower requests. It seems to be for keeping track of basic trainer profile details on the server. The significance of the 8 byte response is unknown. Note that as the name "common" might suggest, this request is shared between GTS and battle tower, unlike their info.asp requests.
 
 ### /pokemondpds/worldexchange/result.asp
+Request format: 0 bytes
+
+Response format - no Pokémon in the system: 2 bytes
+Start|End|Type|Value
+----|----|----|----
+0x00|0x01|int16|5
+
+Response format - existing Pokémon in the system, untraded: 2 bytes
+Start|End|Type|Value
+----|----|----|----
+0x00|0x01|int16|4
+
+Response format - traded Pokémon arriving: 292 bytes
+Start|End|Type|Value
+----|----|----|----
+0x00|0x0123|GTS record|Contains arriving Pokémon data
+
+This response is done after `info.asp` (D/P) or `setProfile.asp` (Pt/HG/SS) and is used to obtain information about the player's offer's status. Depending on the status, it will either return a 16-bit response code or a complete GTS record structure. This record will contain the *inbound* Pokémon data, have its `isExchanged` flag set to `0x01`, have the trainer name and other trainer info changed to match the player who exchanged the Pokémon, and the `timeDeposited` and `timeExchanged` fields will be populated, but the rest of the structure (species, level, wanted species, etc.) is left the same as what you put in.
 
 ### /pokemondpds/worldexchange/get.asp
 
