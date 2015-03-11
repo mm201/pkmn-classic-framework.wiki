@@ -1,0 +1,23 @@
+These values are used in various places throughout the games, such as the Pokémon structure and GTS.
+
+Version|Value
+---|---
+Sapphire|0x01
+Ruby|0x02
+Emerald|0x03
+Fire Red|0x04
+Leaf Green|0x05
+Colosseum, XD|0x0f
+Diamond|0x0a
+Pearl|0x0b
+Platinum|0x0c
+Heart Gold|0x07
+Soul Silver|0x08
+White|0x14
+Black|0x15
+White 2|0x16
+Black 2|0x17
+X|0x18
+Y|0x19
+Alpha Sapphire|0x1a
+Omega Ruby|0x1b
