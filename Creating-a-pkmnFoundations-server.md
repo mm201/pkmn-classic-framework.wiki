@@ -1,9 +1,9 @@
 To create the server, you will need:
-`` * Access to a webserver with ASP.NET support (IIS has it as long as you tick it, look how to install mod_mono on Google)
+* Access to a webserver with ASP.NET support (IIS has it as long as you tick it, look how to install mod_mono on Google)
 * Access to a machine which can run EXE files (Windows or Linux/Mac+WINE)
 * Access to a MySQL Database
 * Visual Studio (I use VS2012, if you're a student go to http://dreamspark.com, register and get verified)
-* Time``
+* Time
 
 You will need to first get all the prequisites ready. Remember, you will need an AltWFC server for this. I suggest as you can run AltWFC on Windows for you to run AltWFC, GTS and Battle Video server on one Windows computer.
 
