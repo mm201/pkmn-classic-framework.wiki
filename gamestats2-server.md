@@ -23,21 +23,23 @@ The client always uses GET, never sends data in the HTTP body, and doesn't check
 ## Request encryption
 The first 4 bytes of the `requestPayload` (`encodedChecksum`) represent a checksum used to seed the RNG used for encryption. The seed is calculated as follows:
 
-    checksum = endianFlip(encodedChecksum) ^ checksumSecret
+    checksum = (endianFlip(encodedChecksum) ^ checksumSecret) & 65535
     seed = checksum | (checksum << 16)
 
-`endianFlip` reverses byte order to little endian, `^` is a bitwise XOR operator, `|` is a bitwise OR operator, and `<<` is a left bit shift, ie. towards more significant places.
+`endianFlip` reverses byte order to little endian, `^` is a bitwise XOR operator, `&` is a bitwise AND operator, `|` is a bitwise OR operator, and `<<` is a left bit shift, ie. towards more significant places.
 
 The RNG is iterated as follows:
 
     rand[-1] = seed
-    rand[n] = (rand[n-1] * X + Y) & ~Z
+    rand[n] = (rand[n-1] * X + Y) % Z
 
-X, Y, and Z are secret constants, `~` is the bitwise inversion operator.
+X, Y, and Z are secret constants, `%` is the modulo operator, i.e. remainder after division.
 
 The requestPayload past the first 4 bytes is encoded/decoded as follows:
 
-    requestClear[n + 4] = rand[n] + requestPayload[n + 4]
+    requestClear[n + 4] = rand[n] ^ ((requestPayload[n + 4] >> 16) & 255)
+
+`&` is a bitwise AND operator, `^` is a bitwise XOR operator, and `>>` is a right bit shift, ie. towards less significant places.
 
 # Diamond & Pearl server
 
@@ -162,9 +164,9 @@ This server is used in Wi-fi Plaza in Pokémon Platinum, HeartGold, and SoulSilv
 Constant|Value
 ----|----
 salt|HZEdGCzcGGLvguqUEKQN
-X|0x1d935*
-Y|0x2dd5*
+X|0x1d935
+Y|0x2dd5
 Z|0x08*
 checksumSecret|0x2db842b2
 
-This server functions similarly to the D/P server, only for Generation 5. It has the request length field and response hash, just like the Platinum server. *Note that requests to this server are unencrypted even though the game provides RNG constants in the ROM.
+This server functions similarly to the D/P server, only for Generation 5. It has the request length field and response hash, just like the Platinum server. *Note that the low Z constant completely nullifies the encryption by zeroing all the bits actually used in the pad. (whoops!)
