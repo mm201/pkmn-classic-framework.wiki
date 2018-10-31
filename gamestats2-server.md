@@ -1,7 +1,7 @@
 # Services provided
 * GTS
-* Wi-fi Battle Tower / Subway
-* Trainer profiles and quizzes in Wi-fi Plaza
+* Wi-Fi Battle Tower / Subway
+* Trainer profiles and quizzes in Wi-Fi Plaza
 
 # Protocol
 Little endian byte ordering is assumed unless stated otherwise. Communications are done with gamestats2.gs.nintendowifi.net over http port 80. Every conversation proceeds as follows:
@@ -15,7 +15,7 @@ Little endian byte ordering is assumed unless stated otherwise. Communications a
 * `token` is a random string of 32 characters from the ranges, a-z, A-Z, and 0-9.
 * `hash` is a hash of the above token computed using SHA1(`salt` + `token`), encoded in lowercase hex.
 * `salt` is a constant string specific to the service you're accessing.
-* `requestPayload` is the binary request data, encoded using the urlsafe_base64 algorithm. This is the same as standard base64 except instead of `+` and `\`, you use `-` and `_`, respectively. It may be encrypted. (see below)
+* `requestPayload` is the binary request data, encoded using the [[urlsafe_base64|Gamestats base64 encoding]] algorithm. This is the same as standard base64 except instead of `+` and `\`, you use `-` and `_`, respectively. It may be encrypted. (see below)
 * `responsePayload` is the binary response data, raw.
 
 The client always uses GET, never sends data in the HTTP body, and doesn't check the server's HTTP response headers other than content-length. Depending on the version of the protocol, `requestPayload` and `responsePayload` may have special formatting requirements.
@@ -51,7 +51,7 @@ Y|0x1111
 Z|0x80000000
 checksumSecret|0x4a3b2c1d
 
-This is the only server contacted by Diamond and Pearl. It provides GTS and Wi-fi Battle Tower to all the Generation IV games. The request format is:
+This is the only server contacted by Diamond and Pearl. It provides GTS and Wi-Fi Battle Tower to all the Generation IV games. The request format is:
 
 Start|End|Type|Value
 ----|----|----|----
@@ -118,28 +118,40 @@ Start|End|Type|Value
 This response is done after `info.asp` (D/P) or `setProfile.asp` (Pt/HG/SS) and is used to obtain information about the player's offer's status. Depending on the status, it will either return a 16-bit response code or a complete GTS record structure. This record will contain the *inbound* Pokémon data, have its `isExchanged` flag set to `0x01`, have the trainer name and other trainer info changed to match the player who exchanged the Pokémon, and the `timeDeposited` and `timeExchanged` fields will be populated, but the rest of the structure (species, level, wanted species, etc.) is left the same as what you put in.
 
 ### /pokemondpds/worldexchange/get.asp
+This request is used to get information about your untraded Pokémon.
 
 ### /pokemondpds/worldexchange/delete.asp
+When an inbound Pokémon is received, this request is done to remove it from the system.
 
 ### /pokemondpds/worldexchange/return.asp
+When you take back your untraded Pokémon, this request is done to remove it from the system.
 
 ### /pokemondpds/worldexchange/post.asp
+This is called when you deposit a Pokémon into the system.
 
 ### /pokemondpds/worldexchange/post_finish.asp
+This is called after depositing a Pokémon into the system as your game is saved.
 
 ### /pokemondpds/worldexchange/search.asp
+The game provides a search query and this returns a matching list of up to 7 GTS records
 
 ### /pokemondpds/worldexchange/exchange.asp
+Called when you attempt to trade a Pokémon.
 
 ### /pokemondpds/worldexchange/exchange_finish.asp
+Called after trading a Pokémon as your game is saved.
 
 ### /pokemondpds/battletower/info.asp
+Similar to the GTS's info.asp, this just returns 0x01 if the service is up.
 
 ### /pokemondpds/battletower/roomnum.asp
+Always returns 0x32. I think this is used to inform the game how many unique rooms exist.
 
 ### /pokemondpds/battletower/download.asp
+Gets 7 trainer records for the chosen room and rank.
 
 ### /pokemondpds/battletower/upload.asp
+Uploads the player's party, the room and rank challenged, and how well they did.
 
 ## Conversations
 
@@ -157,7 +169,7 @@ Y|0x6015
 Z|0x10000000
 checksumSecret|0x5b440e7e
 
-This server is used in Wi-fi Plaza in Pokémon Platinum, HeartGold, and SoulSilver. The request format differs from the D/P server in that there's an added field for length. The response also has a hash at the end.
+This server is used in Wi-Fi Plaza in Pokémon Platinum, HeartGold, and SoulSilver. The request format differs from the D/P server in that there's an added field for length. The response also has a hash at the end.
 
 # Black & White server
 
