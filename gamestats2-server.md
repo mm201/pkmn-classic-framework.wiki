@@ -1,7 +1,7 @@
 # Services provided
 * GTS
 * Wi-Fi Battle Tower / Subway
-* Trainer profiles and quizzes in Wi-Fi Plaza
+* Trainer profiles, quizzes, and timing/schedule info in Wi-Fi Plaza
 
 # Protocol
 Little endian byte ordering is assumed unless stated otherwise. Communications are done with gamestats2.gs.nintendowifi.net over http port 80. Every conversation proceeds as follows:
@@ -78,12 +78,12 @@ Request format: 100 bytes
 
 Start|End|Type|Value
 ----|----|----|----
-0x00|0x00|byte|[[Version|Versions]]
-0x01|0x01|byte|[[Language|Languages]]
-0x02|0x02|byte|[[Country|Countries and Regions]]
-0x03|0x03|byte|[[Region|Countries and Regions]]
+0x00|0x00|byte|[Version](https://github.com/mm201/pkmn-classic-framework/wiki/Versions)
+0x01|0x01|byte|[Language](https://github.com/mm201/pkmn-classic-framework/wiki/Languages)
+0x02|0x02|byte|[Country](https://github.com/mm201/pkmn-classic-framework/wiki/Countries)
+0x03|0x03|byte|[Region](https://github.com/mm201/pkmn-classic-framework/wiki/Regions)
 0x04|0x07|int32|Trainer ID
-0x08|0x17|[[Gen4 String|Generation 4 string encoding]]|Trainer Name
+0x08|0x17|[Gen4 String](https://github.com/mm201/pkmn-classic-framework/wiki/Gen4-String) | Trainer Name
 0x18|0x63|?|Unknown
 
 Response format: 8 bytes
