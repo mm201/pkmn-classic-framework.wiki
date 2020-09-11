@@ -1,4 +1,4 @@
-Looking for connection instructions? Please visit the [AltWFC wiki](https://github.com/polaris-/dwc_network_server_emulator/wiki)!
+Looking for connection instructions? Please see the [website](https://pkmnclassic.net)!
 
 # Protocol documentation
 * [[gamestats2 server]]
