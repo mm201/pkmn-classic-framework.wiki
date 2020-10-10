@@ -84,15 +84,32 @@ Start|End|Type|Value
 0x03|0x03|byte|[Region](https://github.com/mm201/pkmn-classic-framework/wiki/Regions)
 0x04|0x07|int32|Trainer ID
 0x08|0x17|[Gen4 String](https://github.com/mm201/pkmn-classic-framework/wiki/Gen4-String) | Trainer Name
-0x18|0x63|?|Unknown
+0x18|0x1b|?|All 0x00, possibly padding for the trainer name
+0x1c|0x21|byte array|Console MAC address
+0x22|0x23|?|All 0x00, probably MAC address padding
+0x24|0x5b|ASCII|Email address
+0x5c|0x5f|int32|1 if you want to receive email notifications, 0 otherwise
+0x60|0x61|int16|Client secret
+0x62|0x63|int16|Mail secret
 
 Response format: 8 bytes
 
 Start|End|Type|Value
 ----|----|----|----
-0x00|0x07|?|All 0x00
+0x00|0x03|?|Unknown, all 0x00
+0x04|0x07|int32|Response code
 
-This request is made just after info.asp by **Platinum, HeartGold, and SoulSilver only** before doing any other GTS or battle tower requests. It seems to be for keeping track of basic trainer profile details on the server. The significance of the 8 byte response is unknown. Note that as the name "common" might suggest, this request is shared between GTS and battle tower, unlike their info.asp requests.
+This request is made when accessing the Wii Mail or Email setup (depending on your language) in the title screen menu. It's also made just after info.asp by **Platinum, HeartGold, and SoulSilver only** before doing any other GTS or battle tower requests. It updates player info on the server such as email, player name, and others, and includes an email verification system. Note that as the name "common" might suggest, this request is shared between GTS and battle tower, unlike their info.asp requests.
+
+When configuring email notifications, the game will make a request to `setProfile.asp` with the Client Secret set to a random value from 000-999 and the mail secret set to -1. This causes the server to send a confirmation email to the provided email address. You then must enter the code contained in this email into your DS right away which will cause it to do another request with the same Client Secret as before, and with the Mail Secret set to what you entered. All subsequent requests to `setProfile.asp` will contain these secret values until you erase your mail settings.
+
+On the international versions of the game, it will only let you input a Wii Friend Code instead of a full email. The email used will be `w################@wii.com` where the #s correspond to the digits of your Wii Friend Code.
+
+Response codes:
+0. The email was successfully registered
+1. A Registration Code has been sent to your email.
+2. There was an error while attempting to send an authentication message.
+3. You entered an incorrect Registration Code.
 
 ### /pokemondpds/worldexchange/result.asp
 Request format: 0 bytes
