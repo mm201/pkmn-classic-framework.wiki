@@ -106,10 +106,11 @@ When configuring email notifications, the game will make a request to `setProfil
 On the international versions of the game, it will only let you input a Wii Friend Code instead of a full email. The email used will be `w################@wii.com` where the #s correspond to the digits of your Wii Friend Code.
 
 Response codes:
+
 0. The email was successfully registered
 1. A Registration Code has been sent to your email.
 2. There was an error while attempting to send an authentication message.
-3. You entered an incorrect Registration Code.
+3. You entered an incorrect Registration Code. At the GTS, this code will make the game say, "There was a Wii message authentication error," and boot you out.
 
 ### /pokemondpds/worldexchange/result.asp
 Request format: 0 bytes
