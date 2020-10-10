@@ -96,8 +96,8 @@ Response format: 8 bytes
 
 Start|End|Type|Value
 ----|----|----|----
-0x00|0x03|?|Unknown, all 0x00
-0x04|0x07|int32|Response code
+0x00|0x03|int32|Response code A
+0x04|0x07|int32|Response code B
 
 This request is made when accessing the Wii Mail or Email setup (depending on your language) in the title screen menu. It's also made just after info.asp by **Platinum, HeartGold, and SoulSilver only** before doing any other GTS or battle tower requests. It updates player info on the server such as email, player name, and others, and includes an email verification system. Note that as the name "common" might suggest, this request is shared between GTS and battle tower, unlike their info.asp requests.
 
@@ -105,7 +105,13 @@ When configuring email notifications, the game will make a request to `setProfil
 
 On the international versions of the game, it will only let you input a Wii Friend Code instead of a full email. The email used will be `w################@wii.com` where the #s correspond to the digits of your Wii Friend Code.
 
-Response codes:
+Response codes A:
+
+0. Continues normally.
+1. The data was corrupted. It could not be sent.
+2. The server is undergoing maintenance. Please connect again later.
+
+Response codes B:
 
 0. The email was successfully registered
 1. A Registration Code has been sent to your email.
