@@ -2,7 +2,7 @@ Ever since ndsconstraint happened, there have been several different proxies and
 
 For all columns marked **proxy**, please set the DNS entry for _origin host_ to the IP address of your proxy, and add a rule to proxy traffic from _origin host_ to _destination host_. (For SSL proxies using ndsconstraint, you **must** present the same SSL certificate used by `nas.nintendowifi.net` on your proxy and enable session resumption with the maximum timeout possible.)
 
-For the columns marked **DNS**, do one of two things. Preferably, add a CNAME record aliasing _origin host_ to _destination host_. Popular software like dnsmasq doesn't support CNAME records, however, so you can instead add an A record directing _origin host_ to the listed IP address. Please be aware that the IP address isn't guaranteed to remain the same.
+For the columns marked **DNS**, do one of two things. Preferably, add a CNAME record aliasing _origin host_ to _destination host_. Popular software like dnsmasq doesn't support CNAME records, however, so you can instead add an A record directing _origin host_ to the listed IP address. Please be aware that the IP could change in the future. In fact, I have a server move planned and will update this page when the time comes.
 
 | Origin Host                    | Destination Host              | IP Address     | Service                  | Proxy/DNS? |
 | ------------------------------ | ----------------------------- | -------------- | ------------------------ | ---------- |
