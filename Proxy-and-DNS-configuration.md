@@ -6,7 +6,7 @@ For the columns marked **DNS**, do one of two things. Preferably, add a CNAME re
 
 | Origin Host                    | Destination Host              | IP Address     | Service                  | Proxy/DNS? |
 | ------------------------------ | ----------------------------- | -------------- | ------------------------ | ---------- |
-| gamestats2.gs.nintendowifi.net | gamestats2.gs.pkmnclassic.net | 20.104.25.104 | GTS, Battle Tower        | Either (plain HTTP). If you want to run other gamestats servers on the same host, please proxy the following paths: `/pokemondpds/`, `/pokemonplatds/`, `/syachi2ds/`. |
+| gamestats2.gs.nintendowifi.net | gamestats2.gs.pkmnclassic.net | 20.104.25.104 | GTS, Battle Tower        | Either (plain HTTP). If you want to run other gamestats servers on the same host, please proxy the following paths: `/pokemondpds/`, `/syachi2ds/`. |
 | pkgdsprod.nintendo.co.jp       | pkgdsprod.pkmnclassic.net     | 20.104.25.104 | Battle Videos, Trainer Rankings, Dressup, Box Uploads, Musicals | DNS |
 | pkvldtprod.nintendo.co.jp      | pkvldtprod.pkmnclassic.net    | 20.104.25.104 | Anti-cheat               | Proxy (SSL) |
 | ds.pokemon-gl.com              | ds.pkmnclassic.net            | 20.104.25.104 | Game Sync, Rating Battle | Proxy (SSL) |
